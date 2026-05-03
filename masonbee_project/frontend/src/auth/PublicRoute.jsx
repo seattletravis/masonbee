@@ -5,8 +5,12 @@ import { useAuthContext } from './AuthProvider';
 export default function PublicRoute({ children }) {
 	const { isAuthenticated, loading } = useAuthContext();
 
+	// if (loading && isAuthenticated) {
+	// 	return <div>Loading...</div>;
+	// }
+
 	if (loading) {
-		return <div>Loading...</div>;
+		return children; // allow login page to render while loading
 	}
 
 	if (isAuthenticated) {
