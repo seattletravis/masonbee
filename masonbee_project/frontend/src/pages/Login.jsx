@@ -35,10 +35,14 @@ export default function Login() {
 		setLocalError(null);
 
 		try {
-			await login(username, password);
-			navigate('/dashboard', { replace: true });
+			const result = await login(username, password);
+
+			// Only navigate if login() did NOT throw
+			if (result !== false) {
+				navigate('/dashboard', { replace: true });
+			}
 		} catch (err) {
-			// loginError already set globally + persisted
+			// loginError already set by AuthProvider
 		} finally {
 			setSubmitting(false);
 		}
