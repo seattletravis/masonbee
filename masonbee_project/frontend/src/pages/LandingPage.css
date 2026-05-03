@@ -59,3 +59,39 @@
 .landing-login-footer {
 	margin-top: 1rem;
 }
+/* --- Laptop / Desktop Breakpoint --- */
+@media (min-width: 768px) {
+	.landing-container {
+		max-width: 800px; /* wider card */
+		padding: 2.5rem 3rem; /* more breathing room */
+	}
+
+	.landing-feature-list li {
+		font-size: 1.1rem;
+		line-height: 1.55;
+		margin-bottom: 1rem;
+	}
+
+	.landing-cta {
+		width: 60%; /* CTA doesn’t stretch full width */
+		margin: 2rem auto 0;
+	}
+
+	.landing-register-btn {
+		font-size: 1.1rem;
+		padding: 0.9rem 1rem;
+	}
+}
+
+/* --- Larger Laptop / Desktop Breakpoint --- */
+@media (min-width: 1024px) {
+	.landing-container {
+		max-width: 950px;
+	}
+
+	/* Optional: 2-column features on big screens */
+	.landing-feature-list {
+		column-count: 2;
+		column-gap: 2rem;
+	}
+}
