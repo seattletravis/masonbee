@@ -27,16 +27,33 @@ export default function App() {
 		<AuthProvider>
 			<BrowserRouter>
 				<Routes>
-					<Route element={<MainLayout />}>
-						<Route
-							path='/'
-							element={
-								<PublicRoute>
-									<LandingPage />
-								</PublicRoute>
-							}
-						/>
+					{/* 🌼 PUBLIC ROUTES */}
+					<Route
+						path='/login'
+						element={
+							<PublicRoute>
+								<Login />
+							</PublicRoute>
+						}
+					/>
 
+					<Route
+						path='/register'
+						element={
+							<PublicRoute>
+								<Register />
+							</PublicRoute>
+						}
+					/>
+					<Route
+						path='/'
+						element={
+							<PublicRoute>
+								<LandingPage />
+							</PublicRoute>
+						}
+					/>
+					<Route element={<MainLayout />}>
 						{/* 🔒 AUTHENTICATED ROUTES */}
 						<Route
 							path='/dashboard'
@@ -134,25 +151,6 @@ export default function App() {
 								<ProtectedRoute>
 									<GardenFinderPage />
 								</ProtectedRoute>
-							}
-						/>
-
-						{/* 🌼 PUBLIC ROUTES */}
-						<Route
-							path='/login'
-							element={
-								<PublicRoute>
-									<Login />
-								</PublicRoute>
-							}
-						/>
-
-						<Route
-							path='/register'
-							element={
-								<PublicRoute>
-									<Register />
-								</PublicRoute>
 							}
 						/>
 
