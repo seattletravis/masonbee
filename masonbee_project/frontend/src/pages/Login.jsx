@@ -33,7 +33,8 @@ export default function Login() {
 				navigate('/dashboard', { replace: true });
 			}
 		} catch (err) {
-			// loginError already handled by AuthProvider
+			console.error('FETCH ERROR:', err);
+			throw err;
 		}
 	}
 
