@@ -27,33 +27,34 @@ export default function App() {
 		<AuthProvider>
 			<BrowserRouter>
 				<Routes>
-					{/* 🌼 PUBLIC ROUTES */}
-					<Route
-						path='/login'
-						element={
-							<PublicRoute>
-								<Login />
-							</PublicRoute>
-						}
-					/>
-
-					<Route
-						path='/register'
-						element={
-							<PublicRoute>
-								<Register />
-							</PublicRoute>
-						}
-					/>
-					<Route
-						path='/'
-						element={
-							<PublicRoute>
-								<LandingPage />
-							</PublicRoute>
-						}
-					/>
 					<Route element={<MainLayout />}>
+						{/* 🌼 PUBLIC ROUTES */}
+						<Route
+							path='/login'
+							element={
+								<PublicRoute>
+									<Login />
+								</PublicRoute>
+							}
+						/>
+
+						<Route
+							path='/register'
+							element={
+								<PublicRoute>
+									<Register />
+								</PublicRoute>
+							}
+						/>
+						<Route
+							path='/'
+							element={
+								<PublicRoute>
+									<LandingPage />
+								</PublicRoute>
+							}
+						/>
+
 						{/* 🔒 AUTHENTICATED ROUTES */}
 						<Route
 							path='/dashboard'
