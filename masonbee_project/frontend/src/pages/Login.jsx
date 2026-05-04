@@ -6,12 +6,10 @@ import './Login.css';
 
 export default function Login() {
 	const { login, loginLoading, loginError } = useAuthContext();
-
 	const navigate = useNavigate();
 
 	const [username, setUsername] = useState('');
 	const [password, setPassword] = useState('');
-	const [submitting, setSubmitting] = useState(false);
 	const [localError, setLocalError] = useState(null);
 
 	useEffect(() => {
@@ -25,21 +23,17 @@ export default function Login() {
 
 	async function handleSubmit(event) {
 		event.preventDefault();
-		setSubmitting(true);
 		localStorage.removeItem('loginError');
 		setLocalError(null);
 
 		try {
 			const result = await login(username, password);
 
-			// Only navigate if login() did NOT throw
 			if (result !== false) {
 				navigate('/dashboard', { replace: true });
 			}
 		} catch (err) {
-			// loginError already set by AuthProvider
-		} finally {
-			setSubmitting(false);
+			// loginError already handled by AuthProvider
 		}
 	}
 
@@ -66,14 +60,14 @@ export default function Login() {
 					onChange={(e) => setPassword(e.target.value)}
 					className='login-input'
 					autoComplete='current-password'
-					disabled={submitting}
+					disabled={loginLoading}
 					required
 				/>
 
 				{localError && <p className='login-error'>{localError}</p>}
 
-				<button type='submit' className='login-button' disabled={submitting}>
-					{submitting ? 'Signing in...' : 'Login'}
+				<button type='submit' className='login-button' disabled={loginLoading}>
+					{loginLoading ? 'Signing in...' : 'Login'}
 				</button>
 			</form>
 
