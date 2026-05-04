@@ -1,16 +1,20 @@
+// src/auth/ProtectedRoute.jsx
 import { Navigate } from 'react-router-dom';
 import { useAuthContext } from './AuthProvider';
 
 export default function ProtectedRoute({ children }) {
-	const { loading, isAuthenticated } = useAuthContext();
+	const { isAuthenticated, authLoading } = useAuthContext();
 
-	if (loading) {
+	// Wait for initial auth check
+	if (authLoading) {
 		return <div>Loading...</div>;
 	}
 
+	// If not logged in, redirect
 	if (!isAuthenticated) {
 		return <Navigate to='/login' replace />;
 	}
 
+	// Otherwise render the protected page
 	return children;
 }
