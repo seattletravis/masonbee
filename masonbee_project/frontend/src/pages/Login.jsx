@@ -19,12 +19,6 @@ export default function Login() {
 		setLocalError(localStorage.getItem('loginError'));
 	}, []);
 
-	// useEffect(() => {
-	// 	if (!authLoading && user) {
-	// 		navigate('/dashboard', { replace: true });
-	// 	}
-	// }, [authLoading, user, navigate]);
-
 	useEffect(() => {
 		setLocalError(loginError);
 	}, [loginError]);
