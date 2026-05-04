@@ -5,7 +5,8 @@ import { useAuthContext } from '../auth/AuthProvider';
 import './Login.css';
 
 export default function Login() {
-	const { login, user, loading: authLoading, loginError } = useAuthContext();
+	const { login, loginLoading, loginError } = useAuthContext();
+
 	const navigate = useNavigate();
 
 	const [username, setUsername] = useState('');
@@ -60,7 +61,7 @@ export default function Login() {
 					onChange={(e) => setUsername(e.target.value)}
 					className='login-input'
 					autoComplete='username'
-					disabled={submitting}
+					disabled={loginLoading}
 					required
 				/>
 

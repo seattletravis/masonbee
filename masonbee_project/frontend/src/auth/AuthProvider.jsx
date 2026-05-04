@@ -17,7 +17,9 @@ export default function AuthProvider({ children }) {
 		access,
 		refreshToken,
 		isAuthenticated,
-		loading,
+		authLoading,
+		loginLoading,
+
 		error: loginError,
 	} = useAuth();
 

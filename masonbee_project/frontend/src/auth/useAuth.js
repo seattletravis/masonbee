@@ -6,11 +6,18 @@ export default function useAuth() {
 	const [access, setAccess] = useState(null);
 	const [refreshToken, setRefreshToken] = useState(null);
 	const [isAuthenticated, setIsAuthenticated] = useState(false);
-	const [loading, setLoading] = useState(true);
+
+	// Only for initial token check
+	const [authLoading, setAuthLoading] = useState(true);
+
+	// Only for login attempts
+	const [loginLoading, setLoginLoading] = useState(false);
+
 	const [loginError, setLoginError] = useState(
 		localStorage.getItem('loginError') || null,
 	);
 
+	// INITIAL TOKEN LOAD
 	useEffect(() => {
 		const tokens = getTokens();
 
@@ -24,11 +31,11 @@ export default function useAuth() {
 			setIsAuthenticated(false);
 		}
 
-		setLoading(false);
+		setAuthLoading(false);
 	}, []);
 
 	const login = async (username, password) => {
-		setLoading(true);
+		setLoginLoading(true);
 		setLoginError(null);
 		localStorage.removeItem('loginError');
 
@@ -52,7 +59,7 @@ export default function useAuth() {
 
 			throw err;
 		} finally {
-			setLoading(false);
+			setLoginLoading(false);
 		}
 	};
 
@@ -71,7 +78,11 @@ export default function useAuth() {
 		access,
 		refreshToken,
 		isAuthenticated,
-		loading,
+
+		// expose both
+		authLoading,
+		loginLoading,
+
 		loginError,
 	};
 }
