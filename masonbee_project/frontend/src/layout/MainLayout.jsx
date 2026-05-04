@@ -6,10 +6,9 @@ import './MainLayout.css';
 
 function MainLayout() {
 	const location = useLocation();
-	const { isAuthenticated, defaultGarden, hasPinnedGardens, loading } =
+	const { isAuthenticated, defaultGarden, hasPinnedGardens, authLoading } =
 		useAuthContext();
 
-	// Pages that should NOT show the navbar
 	const publicPages = [
 		'/login',
 		'/register',
@@ -22,7 +21,7 @@ function MainLayout() {
 	return (
 		<div className={`layout-container ${isPublicPage ? 'no-nav' : ''}`}>
 			{/* Authenticated users get the navbar */}
-			{isAuthenticated && !loading && (
+			{isAuthenticated && !authLoading && (
 				<Navbar
 					defaultGarden={defaultGarden}
 					hasPinnedGardens={hasPinnedGardens}
