@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from '../api/axios';
+import api from '../api/client';
 import './ResetPassword.css';
 
 export default function ResetPassword() {
@@ -18,7 +18,7 @@ export default function ResetPassword() {
 	// Validate token on mount
 	// -----------------------------
 	useEffect(() => {
-		axios
+		api
 			.post('/api/password-reset-verify/', { uid, token })
 			.then((res) => setValidToken(true))
 			.catch(() => setValidToken(false));
@@ -65,7 +65,7 @@ export default function ResetPassword() {
 		}
 
 		try {
-			await axios.post('/api/password-reset-complete/', {
+			await api.post('/api/password-reset-complete/', {
 				uid,
 				token,
 				password,
