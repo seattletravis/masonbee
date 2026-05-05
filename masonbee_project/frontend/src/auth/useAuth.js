@@ -2,22 +2,15 @@
 import { useEffect, useState } from 'react';
 import { post, setTokens, getTokens, clearTokens } from '../api/client';
 
-export default function useAuth() {
+export default function useAuth(setLoginError) {
 	const [access, setAccess] = useState(null);
 	const [refreshToken, setRefreshToken] = useState(null);
 	const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-	// Only for initial token check
 	const [authLoading, setAuthLoading] = useState(true);
-
-	// Only for login attempts
 	const [loginLoading, setLoginLoading] = useState(false);
 
-	const [loginError, setLoginError] = useState(
-		localStorage.getItem('loginError') || null,
-	);
-
-	// INITIAL TOKEN LOAD
+	// ⭐ Hydrate tokens on mount
 	useEffect(() => {
 		const tokens = getTokens();
 
@@ -36,11 +29,14 @@ export default function useAuth() {
 
 	const login = async (username, password) => {
 		setLoginLoading(true);
-		setLoginError(null);
-		localStorage.removeItem('loginError');
+		setLoginError(null); // clear previous error
 
 		try {
 			const tokens = await post('/api/token/', { username, password });
+
+			if (!tokens || !tokens.access) {
+				throw new Error('Invalid token response');
+			}
 
 			setTokens(tokens);
 			setAccess(tokens.access);
@@ -49,15 +45,9 @@ export default function useAuth() {
 
 			return tokens;
 		} catch (err) {
-			const msg = 'Incorrect username or password.';
-			setLoginError(msg);
-			localStorage.setItem('loginError', msg);
-
-			setAccess(null);
-			setRefreshToken(null);
-			setIsAuthenticated(false);
-
-			throw err;
+			// ⭐ Persistent error
+			setLoginError('Incorrect username or password.');
+			return false;
 		} finally {
 			setLoginLoading(false);
 		}
@@ -68,21 +58,17 @@ export default function useAuth() {
 		setAccess(null);
 		setRefreshToken(null);
 		setIsAuthenticated(false);
-		setLoginError(null);
-		localStorage.removeItem('loginError');
+		setLoginError(null); // clear persistent error
 	};
 
 	return {
 		login,
 		logout,
+		refresh: async () => {},
 		access,
 		refreshToken,
 		isAuthenticated,
-
-		// expose both
 		authLoading,
 		loginLoading,
-
-		loginError,
 	};
 }
