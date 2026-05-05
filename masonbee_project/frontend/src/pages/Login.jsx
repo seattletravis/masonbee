@@ -70,6 +70,9 @@ export default function Login() {
 			<p className='login-footer'>
 				Don’t have an account? <Link to='/register'>Create one</Link>
 			</p>
+			<p className='login-forgot'>
+				<Link to='/forgot-password'>Forgot your password?</Link>
+			</p>
 		</div>
 	);
 }

@@ -23,6 +23,8 @@ import BeehousePage from './pages/BeehousePage';
 import CheckEmail from './pages/CheckEmail';
 import EmailVerified from './pages/EmailVerified';
 import AboutPage from './pages/AboutPage';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 
 import 'leaflet/dist/leaflet.css';
 
@@ -35,6 +37,11 @@ export default function App() {
 					<Route path='/login' element={<Login />} />
 					<Route path='/register' element={<Register />} />
 					<Route path='/' element={<LandingPage />} />
+					<Route path='/forgot-password' element={<ForgotPassword />} />
+					<Route
+						path='/reset-password/:uid/:token'
+						element={<ResetPassword />}
+					/>
 
 					{/* 🔒 AUTHENTICATED ROUTES */}
 					<Route

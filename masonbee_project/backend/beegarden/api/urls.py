@@ -14,7 +14,7 @@ from .friend_views import (
 )
 
 from .profile_views import UserProfileView, AvatarUploadView
-from .auth_views import RegisterView, VerifyEmailView, CheckUsernameView, CheckEmailView
+from .auth_views import RegisterView, VerifyEmailView, CheckUsernameView, CheckEmailView, PasswordResetVerifyView, PasswordResetRequestView, PasswordResetCompleteView
 
 
 router = DefaultRouter()
@@ -49,6 +49,10 @@ urlpatterns = [
     path("check-username/", CheckUsernameView.as_view()),
     path("check-email/", CheckEmailView.as_view()),
     path("change-password/", change_password, name="change-password"),
+    path("password-reset-request/", PasswordResetRequestView.as_view()),
+    path("password-reset-verify/", PasswordResetVerifyView.as_view()),
+    path("password-reset-complete/", PasswordResetCompleteView.as_view()),
+
 ]
 
 urlpatterns += router.urls

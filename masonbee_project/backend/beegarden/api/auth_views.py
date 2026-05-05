@@ -1,10 +1,14 @@
-print("REGISTER VIEW LOADED")
+print("### AUTH_VIEWS LOADED FROM:", __file__)
+
 
 from django.conf import settings
 from django.contrib.auth.models import User
 from django.contrib.auth.tokens import default_token_generator
-from django.core.mail import send_mail
+from django.core.mail import send_mail, EmailMultiAlternatives
 from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
+from urllib.parse import quote
+
+
 from django.utils.encoding import force_bytes
 from django.shortcuts import redirect
 
@@ -198,3 +202,112 @@ class VerifyEmailView(APIView):
         else:
             # Token exists but is invalid or expired
             return redirect("/email-verified?status=expired")
+        
+class PasswordResetRequestView(APIView):
+    authentication_classes = []  # Anyone can request reset
+    permission_classes = []
+
+    def post(self, request):
+        email = request.data.get("email")
+
+        # Check if user exists
+        try:
+            user = User.objects.get(email=email)
+        except User.DoesNotExist:
+            return Response({"exists": False})
+
+        # Generate UID + token
+        uid = urlsafe_base64_encode(force_bytes(user.pk))
+        raw_token = default_token_generator.make_token(user)
+
+        # DOUBLE ENCODE to survive Brevo rewriting
+        token = quote(quote(raw_token, safe=""), safe="")
+
+
+        reset_link = f"https://themasonbee.com/reset-password/{uid}/{token}"
+
+        subject = "Reset your Mason Bee Finder password"
+        text_body = f"""
+You requested a password reset.
+
+Click the link below to choose a new password:
+
+{reset_link}
+
+If you did not request this, you can safely ignore this email.
+"""
+
+        html_body = f"""
+<p>You requested a password reset.</p>
+<p>
+    <a href="{reset_link}" style="padding:10px 16px;background:#2d6cdf;color:white;
+    text-decoration:none;border-radius:4px;">
+        Reset Password
+    </a>
+</p>
+<p>If you did not request this, you can safely ignore this email.</p>
+"""
+
+        msg = EmailMultiAlternatives(
+            subject,
+            text_body,
+            settings.DEFAULT_FROM_EMAIL,
+            [email],
+        )
+        msg.attach_alternative(html_body, "text/html")
+        msg.send()
+
+        print("### RESET VIEW EXECUTED ###")
+        print("RAW TOKEN:", raw_token)
+        print("ENCODED TOKEN:", token)
+
+
+        return Response({"exists": True})
+
+
+    
+class PasswordResetVerifyView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def post(self, request):
+        uidb64 = request.data.get("uid")
+        token = request.data.get("token")
+
+        try:
+            uid = urlsafe_base64_decode(uidb64).decode()
+            user = User.objects.get(pk=uid)
+        except (User.DoesNotExist, ValueError, TypeError, OverflowError):
+            return Response({"valid": False}, status=400)
+
+        if default_token_generator.check_token(user, token):
+            return Response({"valid": True})
+        else:
+            return Response({"valid": False}, status=400)
+
+        
+class PasswordResetCompleteView(APIView):
+    authentication_classes = []  # Anyone can complete reset
+    permission_classes = []
+
+    def post(self, request):
+        uidb64 = request.data.get("uid")
+        token = request.data.get("token")
+        password = request.data.get("password")
+
+        # Decode UID
+        try:
+            uid = urlsafe_base64_decode(uidb64).decode()
+            user = User.objects.get(pk=uid)
+        except (User.DoesNotExist, ValueError, TypeError, OverflowError):
+            return Response({"status": "invalid"}, status=400)
+
+        # Validate token again
+        if not default_token_generator.check_token(user, token):
+            return Response({"status": "invalid"}, status=400)
+
+        # Set new password
+        user.set_password(password)
+        user.save()
+
+        return Response({"status": "ok"})
