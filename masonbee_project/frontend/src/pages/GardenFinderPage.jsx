@@ -122,6 +122,13 @@ function GardenFinderPage() {
 
 			try {
 				const payload = await get(url);
+				if (!payload) {
+					setGardens([]);
+					setHasMore(false);
+					setIsLoading(false);
+					setIsLoadingMore(false);
+					return;
+				}
 
 				let results = [];
 				let next = false;

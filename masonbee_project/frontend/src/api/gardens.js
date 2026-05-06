@@ -1,21 +1,26 @@
 // src/api/gardens.js
 import { get, post, put, del } from './client';
 
+// Always return [] or null-safe values so UI never crashes
+
 export async function getWatchedGardens() {
 	const response = await get('/gardens/watched/');
-	return response.data;
+	return response?.data ?? [];
 }
 
-export function getGardens(params = {}) {
-	return get('/gardens/', { params });
+export async function getGardens(params = {}) {
+	const response = await get('/gardens/', { params });
+	return response ?? [];
 }
 
-export function getGarden(id) {
-	return get(`/gardens/${id}/`);
+export async function getGarden(id) {
+	const response = await get(`/gardens/${id}/`);
+	return response ?? null;
 }
 
 export async function getUserDefaultGarden() {
-	return await get('/api/gardens/default/');
+	const response = await get('/api/gardens/default/');
+	return response ?? null;
 }
 
 export function createGarden(data) {
@@ -45,5 +50,6 @@ export async function setDefaultGardenAPI(id) {
 }
 
 export async function getPinnedGardens() {
-	return await get('/api/gardens/watched/');
+	const response = await get('/api/gardens/watched/');
+	return response ?? [];
 }

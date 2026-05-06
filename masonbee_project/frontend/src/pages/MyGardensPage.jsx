@@ -23,13 +23,19 @@ function MyGardensPage() {
 		hydrating,
 	} = useAuthContext();
 
-	// Normalize pinned gardens (AuthProvider ensures clean shape)
-	const pinnedGardens = Object.values(pinned || {}).map(
-		(record) => record.garden,
-	);
-
 	const defaultGardenId = defaultGarden?.id;
-	const pinnedGardensWithoutDefault = pinnedGardens.filter(
+
+	// ⭐ Normalize pinned gardens (fixes duplicate keys + undefined entries)
+	const normalizedPinned = Object.values(pinned || {})
+		.map((record) => {
+			if (!record) return null;
+			if (record.garden) return record.garden;
+			return record; // already normalized
+		})
+		.filter(Boolean); // remove null/undefined
+
+	// ⭐ Remove default garden from pinned list
+	const pinnedGardensWithoutDefault = normalizedPinned.filter(
 		(g) => g.id !== defaultGardenId,
 	);
 
@@ -57,16 +63,23 @@ function MyGardensPage() {
 			return;
 		}
 
-		// SET DEFAULT
+		// SET NEW DEFAULT
 		await setDefaultGardenAPI(garden.id);
 		setDefaultGarden(garden);
 
-		// Ensure default is pinned locally
-		const updated = { ...pinned };
-		if (!updated[garden.id]) {
-			updated[garden.id] = { garden };
-		}
-		setPinned(updated);
+		setPinned((prev) => {
+			const next = { ...prev };
+
+			// ⭐ 1. Remove previous default from pinned
+			if (defaultGarden?.id && next[defaultGarden.id]) {
+				delete next[defaultGarden.id];
+			}
+
+			// ⭐ 2. Ensure new default is pinned
+			next[garden.id] = { garden };
+
+			return next;
+		});
 	};
 
 	const handleTogglePin = async (garden) => {
@@ -74,7 +87,6 @@ function MyGardensPage() {
 
 		if (pinned[id]) {
 			await unpinGarden(id);
-
 			const updated = { ...pinned };
 			delete updated[id];
 			setPinned(updated);
@@ -82,29 +94,24 @@ function MyGardensPage() {
 		}
 
 		const record = await pinGarden(id);
-		setPinned({ ...pinned, [id]: record });
+		setPinned((prev) => ({
+			...prev,
+			[id]: { garden: record.garden || record },
+		}));
 	};
 
+	// ⭐ Hydrate pinned gardens safely + normalize shapes
 	useEffect(() => {
 		async function hydrate() {
-			// 1. Hydrate default garden
-			// if (defaultGarden?.id) {
-			// 	const full = await get(`/api/gardens/${defaultGarden.id}/`);
-			// 	if (full?.data) setDefaultGarden(full.data);
-			// }
-
-			// 2. Hydrate pinned gardens immutably
 			const updatedPinned = {};
 
 			for (const key of Object.keys(pinned)) {
 				const record = pinned[key];
-				const g = record?.garden;
+				const g = record?.garden || record;
 
 				if (g?.id) {
 					const full = await get(`/api/gardens/${g.id}/`);
 					updatedPinned[key] = { garden: full || g };
-				} else {
-					updatedPinned[key] = record;
 				}
 			}
 
@@ -131,6 +138,7 @@ function MyGardensPage() {
 					</p>
 				</div>
 			</header>
+
 			{hydrating && <p className='my-gardens-loading'>Loading your gardens…</p>}
 
 			{!hydrating && (
@@ -140,6 +148,7 @@ function MyGardensPage() {
 						<section className='my-gardens-page__hero'>
 							<h2 className='section-title'>My Default Garden</h2>
 							<MyGardenCard
+								key={defaultGarden.id}
 								garden={defaultGarden}
 								isDefault
 								isPinned={Boolean(pinned[defaultGardenId])}
