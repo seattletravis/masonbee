@@ -27,7 +27,7 @@ function Navbar({ defaultGarden, hasPinnedGardens }) {
 			<div className='navbar__inner'>
 				<div className='nav-left'>
 					<Link to='/about' className='nav-logo'>
-						🐝 MasonBee
+						🐝MasonBee
 					</Link>
 				</div>
 
