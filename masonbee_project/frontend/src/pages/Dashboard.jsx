@@ -44,7 +44,6 @@ function Dashboard() {
 					<h2 className='card-title'>My Gardens</h2>
 					<p className='card-text'>
 						View your default and pinned community gardens all in one page.
-						Discussion boards are coming soon for a community garden near you!
 					</p>
 				</Link>
 

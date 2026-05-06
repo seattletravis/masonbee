@@ -10,7 +10,7 @@
 }
 
 .dashboard-header {
-	margin-bottom: 2rem;
+	margin-bottom: 1rem;
 }
 
 .dashboard-title {
@@ -31,7 +31,8 @@
 }
 
 .dashboard-card {
-	background: #ffffff;
+	/* background: #ffffff; */
+	background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
 	border: 1px solid #e5e7eb;
 	border-radius: 12px;
 	padding: 1.25rem;
