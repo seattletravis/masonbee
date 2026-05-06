@@ -9,7 +9,6 @@ function Dashboard() {
 		<div className='dashboard page-wrapper'>
 			<header className='dashboard-header'>
 				<h1 className='dashboard-title'>Dashboard</h1>
-				<p className='dashboard-subtitle'>Welcome back!</p>
 			</header>
 
 			<div className='dashboard-grid'>
