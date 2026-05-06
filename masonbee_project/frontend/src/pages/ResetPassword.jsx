@@ -103,7 +103,7 @@ export default function ResetPassword() {
 					<span
 						className='toggle-eye'
 						onClick={() => setShowPassword((prev) => !prev)}>
-						{showPassword ? '🙈' : '👁️'}
+						{showPassword ? '👁️‍🗨️' : '👁️'}
 					</span>
 				</div>
 

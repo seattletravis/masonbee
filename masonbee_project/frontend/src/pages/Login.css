@@ -1,8 +1,8 @@
 /* Container matches register page */
 .login-container {
 	max-width: 420px;
-	margin: 0.5rem auto;
-	padding: 2rem;
+	margin: 0rem auto;
+	padding: 1rem;
 	background: white;
 	box-shadow: none;
 	text-align: center;
@@ -94,4 +94,8 @@
 	margin-top: 0.5rem;
 	font-size: 0.9rem;
 	color: #555;
+}
+
+.login-message {
+	margin-bottom: 1.5rem;
 }

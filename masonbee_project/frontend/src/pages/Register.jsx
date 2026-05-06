@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuthContext } from '../auth/AuthProvider';
 import { post } from '../api/client';
 import { buildUrl } from '../api/client';
+import PublicHeader from '../layout/PublicHeader';
 import './Register.css';
 
 export default function Register() {
@@ -185,124 +186,128 @@ export default function Register() {
 	// Render
 	// ---------------------------------------------------------
 	return (
-		<div className='register-container'>
-			<h2 className='register-title'>Create an Account</h2>
+		<div className='landing-wrapper'>
+			{/* Public Header at the top */}
+			<PublicHeader />
+			<div className='register-container'>
+				<h2 className='register-title'>Create an Account</h2>
 
-			<form onSubmit={handleSubmit} className='register-form'>
-				{/* Username */}
-				<input
-					type='text'
-					placeholder='Username'
-					value={username}
-					onChange={(e) => setUsername(e.target.value)}
-					className='register-input'
-					autoComplete='new-username'
-				/>
-
-				{username && checkingUsername && (
-					<p className='username-check'>Checking username...</p>
-				)}
-
-				{username &&
-					!checkingUsername &&
-					lastCheckedUsername === username &&
-					usernameAvailable === false && (
-						<p className='username-error'>That username is already taken.</p>
-					)}
-
-				{username &&
-					!checkingUsername &&
-					lastCheckedUsername === username &&
-					usernameAvailable === true && (
-						<p className='username-ok'>Username is available!</p>
-					)}
-
-				{/* Email */}
-				<input
-					type='email'
-					required
-					placeholder='Email'
-					value={email}
-					onChange={(e) => setEmail(e.target.value)}
-					className='register-input'
-					autoComplete='new-email'
-				/>
-
-				{email && checkingEmail && (
-					<p className='email-check'>Checking email...</p>
-				)}
-
-				{email &&
-					!checkingEmail &&
-					lastCheckedEmail === email &&
-					emailAvailable === false && (
-						<p className='email-error'>That email is already registered.</p>
-					)}
-
-				{email &&
-					!checkingEmail &&
-					lastCheckedEmail === email &&
-					emailAvailable === true && (
-						<p className='email-ok'>Email is available!</p>
-					)}
-
-				{/* Password */}
-				<div className='password-wrapper'>
+				<form onSubmit={handleSubmit} className='register-form'>
+					{/* Username */}
 					<input
-						type={showPassword ? 'text' : 'password'}
-						placeholder='Password'
-						value={password}
-						onChange={(e) => setPassword(e.target.value)}
+						type='text'
+						placeholder='Username'
+						value={username}
+						onChange={(e) => setUsername(e.target.value)}
 						className='register-input'
-						autoComplete='new-password'
+						autoComplete='new-username'
 					/>
-					<span
-						className='password-toggle'
-						onClick={() => setShowPassword(!showPassword)}>
-						{showPassword ? '👁️' : '👁️‍🗨️'}
-					</span>
-				</div>
 
-				{/* Confirm Password */}
-				<div className='password-wrapper'>
+					{username && checkingUsername && (
+						<p className='username-check'>Checking username...</p>
+					)}
+
+					{username &&
+						!checkingUsername &&
+						lastCheckedUsername === username &&
+						usernameAvailable === false && (
+							<p className='username-error'>That username is already taken.</p>
+						)}
+
+					{username &&
+						!checkingUsername &&
+						lastCheckedUsername === username &&
+						usernameAvailable === true && (
+							<p className='username-ok'>Username is available!</p>
+						)}
+
+					{/* Email */}
 					<input
-						type={showConfirmPassword ? 'text' : 'password'}
-						placeholder='Confirm Password'
-						value={confirmPassword}
-						onChange={(e) => setConfirmPassword(e.target.value)}
+						type='email'
+						required
+						placeholder='Email'
+						value={email}
+						onChange={(e) => setEmail(e.target.value)}
 						className='register-input'
-						autoComplete='confirm-password'
+						autoComplete='new-email'
 					/>
-					<span
-						className='password-toggle'
-						onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
-						{showConfirmPassword ? '👁️' : '👁️‍🗨️'}
-					</span>
-				</div>
 
-				{confirmPassword && password !== confirmPassword && (
-					<p className='password-mismatch'>Passwords do not match.</p>
-				)}
+					{email && checkingEmail && (
+						<p className='email-check'>Checking email...</p>
+					)}
 
-				{/* Form Error */}
-				{error && <p className='register-error'>{error}</p>}
-				{/* Password Strength Meter */}
-				<div className='password-strength'>
-					<div className={`strength-bar ${passwordStrength}`}></div>
-					<p className={`strength-text ${passwordStrength}`}>
-						{passwordStrength === 'weak' && 'Weak password'}
-						{passwordStrength === 'medium' && 'Medium strength'}
-						{passwordStrength === 'strong' && 'Strong password'}
-					</p>
-				</div>
-				<button type='submit' className='register-button'>
-					Create Account
-				</button>
-			</form>
+					{email &&
+						!checkingEmail &&
+						lastCheckedEmail === email &&
+						emailAvailable === false && (
+							<p className='email-error'>That email is already registered.</p>
+						)}
 
-			<p className='register-footer'>
-				Already have an account? <a href='/login'>Login</a>
-			</p>
+					{email &&
+						!checkingEmail &&
+						lastCheckedEmail === email &&
+						emailAvailable === true && (
+							<p className='email-ok'>Email is available!</p>
+						)}
+
+					{/* Password */}
+					<div className='password-wrapper'>
+						<input
+							type={showPassword ? 'text' : 'password'}
+							placeholder='Password'
+							value={password}
+							onChange={(e) => setPassword(e.target.value)}
+							className='register-input'
+							autoComplete='new-password'
+						/>
+						<span
+							className='password-toggle'
+							onClick={() => setShowPassword(!showPassword)}>
+							{showPassword ? '👁️' : '👁️‍🗨️'}
+						</span>
+					</div>
+
+					{/* Confirm Password */}
+					<div className='password-wrapper'>
+						<input
+							type={showConfirmPassword ? 'text' : 'password'}
+							placeholder='Confirm Password'
+							value={confirmPassword}
+							onChange={(e) => setConfirmPassword(e.target.value)}
+							className='register-input'
+							autoComplete='confirm-password'
+						/>
+						<span
+							className='password-toggle'
+							onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
+							{showConfirmPassword ? '👁️' : '👁️‍🗨️'}
+						</span>
+					</div>
+
+					{confirmPassword && password !== confirmPassword && (
+						<p className='password-mismatch'>Passwords do not match.</p>
+					)}
+
+					{/* Form Error */}
+					{error && <p className='register-error'>{error}</p>}
+					{/* Password Strength Meter */}
+					<div className='password-strength'>
+						<div className={`strength-bar ${passwordStrength}`}></div>
+						<p className={`strength-text ${passwordStrength}`}>
+							{passwordStrength === 'weak' && 'Weak password'}
+							{passwordStrength === 'medium' && 'Medium strength'}
+							{passwordStrength === 'strong' && 'Strong password'}
+						</p>
+					</div>
+					<button type='submit' className='register-button'>
+						Create Account
+					</button>
+				</form>
+
+				<p className='register-footer'>
+					Already have an account? <a href='/login'>Login</a>
+				</p>
+			</div>
 		</div>
 	);
 }
