@@ -2,6 +2,8 @@
 .navbar {
 	width: 100%;
 	padding: 0.75rem 1.5rem; /* equal left/right padding */
+	padding-top: 1rem;
+	padding-bottom: 1rem;
 	box-sizing: border-box;
 	background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
 	border-bottom: 2px solid rgba(15, 23, 42, 0.08);
@@ -166,7 +168,7 @@
 
 @media (min-width: 768px) and (max-width: 1023px) {
 	.navbar {
-		padding: 0.75 1.5rem;
+		padding: 0.75rem 1.5rem;
 	}
 
 	.desktop-links {

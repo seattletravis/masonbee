@@ -1,7 +1,6 @@
 /* MainLayout.css */
 .layout-container {
 	min-height: 100svh;
-
 	display: flex;
 	flex-direction: column;
 	box-sizing: border-box;
@@ -9,7 +8,8 @@
 
 /* Default: all pages get navbar padding */
 .layout-content {
-	padding: 1rem;
+	padding-top: 0; /* or 1rem if you want spacing */
+
 	flex: 1;
 	box-sizing: border-box;
 }
