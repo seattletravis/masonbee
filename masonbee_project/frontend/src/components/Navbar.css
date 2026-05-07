@@ -4,7 +4,7 @@
 	padding: 0.75rem 1.5rem; /* equal left/right padding */
 	box-sizing: border-box;
 	background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
-	border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+	border-bottom: 2px solid rgba(15, 23, 42, 0.08);
 	position: relative;
 }
 
